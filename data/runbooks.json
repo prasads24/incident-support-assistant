@@ -1,0 +1,122 @@
+[
+  {
+    "id": "RB-001",
+    "title": "Nightly batch job failed",
+    "sections": {
+      "Symptoms": "The overnight batch job ends with a non-zero exit code and downstream reports are stale. The scheduler shows FAILED and the job log stops mid-file, often after a record-count mismatch or a missing input file.",
+      "Checks": "Check the job log tail for the first error, not the last. Confirm the input file arrived complete by comparing its size and record count with the manifest. Check whether a predecessor job actually succeeded or was force-completed.",
+      "Fix": "If the input file is incomplete, hold the batch, request a re-send, and rerun from the failed step rather than the start. If a record-count mismatch is confirmed as a source data issue, quarantine the bad records, document them, and rerun. Never edit production data to make counts match.",
+      "Escalate": "Escalate to the application owner if the same step fails twice, if data must be corrected at source, or if the rerun would miss the downstream reporting window."
+    }
+  },
+  {
+    "id": "RB-002",
+    "title": "Disk full on application server",
+    "sections": {
+      "Symptoms": "Alerts fire for filesystem usage above 90 percent, writes begin failing with No space left on device, and applications may crash when they cannot write logs or temp files.",
+      "Checks": "Run df -h to find the full filesystem, then du to locate the largest directories. Check for rotated logs that were deleted but are still held open by a process, core dumps, and runaway temp files.",
+      "Fix": "Compress or archive old logs to approved storage, clear temp files older than the retention policy, and restart only the process holding deleted files if space is not reclaimed. Expand the volume if growth is legitimate. Do not delete application data to free space.",
+      "Escalate": "Escalate if the filesystem is a database or shared volume, if space refills within an hour, or if expansion needs storage team approval."
+    }
+  },
+  {
+    "id": "RB-003",
+    "title": "Job stuck in running state",
+    "sections": {
+      "Symptoms": "A scheduled job shows RUNNING far beyond its normal duration with no new log lines. CPU is near zero and downstream jobs are waiting on its completion.",
+      "Checks": "Check whether the process is alive, its CPU and memory, and whether it is waiting on a database lock, a network call, or a file that another process holds. Compare elapsed time with the job's normal runtime history.",
+      "Fix": "If the process is dead but the scheduler still shows RUNNING, mark the run failed with evidence and rerun. If it is blocked on a lock, identify the blocking session and coordinate before killing anything. A hung job with no progress and no lock may be terminated and rerun once.",
+      "Escalate": "Escalate before killing any job that writes financial or customer data, or if the same job hangs on consecutive runs."
+    }
+  },
+  {
+    "id": "RB-004",
+    "title": "Application service will not start",
+    "sections": {
+      "Symptoms": "After a restart or deployment the service exits immediately or fails health checks. The port may already be in use, a config value may be invalid, or a dependency such as the database is unreachable.",
+      "Checks": "Read the startup log for the first fatal error. Verify the port is free, the config file parses, file permissions on keystores and logs are correct, and each dependency answers a connectivity check.",
+      "Fix": "Fix the specific cause: stop the stale process holding the port, correct the config value from the approved source, or restore dependency connectivity, then start the service and watch health checks pass. Roll back the change if the cause is the new release.",
+      "Escalate": "Escalate to the release owner if rollback is needed, or to platform teams if the host itself is unhealthy."
+    }
+  },
+  {
+    "id": "RB-005",
+    "title": "Database connection pool exhausted",
+    "sections": {
+      "Symptoms": "Users see timeouts and errors such as connection pool exhausted or too many clients. Application threads wait for a database connection while active sessions sit idle in transaction.",
+      "Checks": "Check pool active, idle, and waiting counts, plus database sessions by state. Look for long-running queries, idle-in-transaction sessions, and a recent traffic or deployment change that increased connection demand.",
+      "Fix": "Terminate only confirmed orphaned sessions with approval, restart the leaking application instance if a leak is proven, and temporarily raise the pool limit only if the database has headroom. The durable fix is closing connections properly in code.",
+      "Escalate": "Escalate to the database team if sessions cannot be identified, if the database itself is saturated, or if limits must change permanently."
+    }
+  },
+  {
+    "id": "RB-006",
+    "title": "TLS certificate expired or expiring",
+    "sections": {
+      "Symptoms": "Clients report certificate expired errors, API calls fail with SSL handshake failures, and monitoring warns that a certificate expires within days.",
+      "Checks": "Check the certificate expiry date on the endpoint and in the keystore, confirm which services share the certificate, and verify the renewed certificate chain is complete before installing it.",
+      "Fix": "Install the renewed certificate and full chain, reload or restart the service in the approved window, and verify with an external TLS check. Add or fix expiry alerting at 30, 14, and 7 days so it does not recur silently.",
+      "Escalate": "Escalate to the security or PKI team if the private key is missing, the chain is incomplete, or the certificate is customer-facing and already expired."
+    }
+  },
+  {
+    "id": "RB-007",
+    "title": "Message queue backlog growing",
+    "sections": {
+      "Symptoms": "Queue depth climbs steadily, consumers lag behind producers, and messages are processed minutes or hours late. One poison message may be redelivered repeatedly.",
+      "Checks": "Compare produce and consume rates, check consumer health and error logs, and inspect the oldest message age. Look for a poison message failing repeatedly and for a downstream dependency slowing consumers.",
+      "Fix": "Scale consumers if the downstream can absorb it, quarantine a proven poison message to the dead-letter queue with its payload preserved, and fix the consumer error. Replay dead-letter messages only after the root cause is fixed.",
+      "Escalate": "Escalate if messages are being lost, ordering guarantees would break, or the backlog threatens a regulatory or customer deadline."
+    }
+  },
+  {
+    "id": "RB-008",
+    "title": "Failed deployment rollback",
+    "sections": {
+      "Symptoms": "A release fails smoke tests, error rates spike after deployment, or the new version cannot read existing data. Users may see new errors that did not exist before the change.",
+      "Checks": "Confirm the error spike correlates with the deployment time, check whether database migrations ran, and verify the previous version is still available and compatible with current data.",
+      "Fix": "Stop the rollout, roll back application code to the previous version, and reverse migrations only if they are proven reversible. Communicate status, preserve logs from the failed version, and schedule a post-incident review.",
+      "Escalate": "Escalate to the release manager immediately if rollback is blocked by an irreversible migration or data corruption is suspected."
+    }
+  },
+  {
+    "id": "RB-009",
+    "title": "Log rotation stopped and logs growing",
+    "sections": {
+      "Symptoms": "A single log file grows without bound, rotation timestamps are old, and disk usage climbs even though the application is healthy. The rotation job may have failed silently.",
+      "Checks": "Check the rotation schedule and its last run result, file permissions on the log directory, and whether the application holds the file open and ignores the reopen signal.",
+      "Fix": "Fix rotation permissions or schedule, rotate manually with copy-truncate only if the application cannot reopen logs, and alert on rotation failure. Archive rotated logs per retention policy instead of deleting them outright.",
+      "Escalate": "Escalate if logs are required for audit and retention is unclear, or if rotation failure affects multiple hosts, suggesting a configuration management issue."
+    }
+  },
+  {
+    "id": "RB-010",
+    "title": "Clock skew and NTP drift",
+    "sections": {
+      "Symptoms": "Timestamps across servers disagree, authentication tokens are rejected as not yet valid, and scheduled jobs fire at unexpected times. Log correlation across hosts becomes unreliable.",
+      "Checks": "Compare each host clock with a trusted time source, check NTP service status and offset, and identify whether virtual machine time sync is fighting NTP.",
+      "Fix": "Restart or repair the NTP client, step the clock only in a maintenance window if the offset is large because stepping can break running jobs, and monitor offset until stable. Prefer gradual slewing for small offsets.",
+      "Escalate": "Escalate if the host is a database or cluster member where clock changes affect replication or consensus."
+    }
+  },
+  {
+    "id": "RB-011",
+    "title": "High CPU on application host",
+    "sections": {
+      "Symptoms": "CPU stays above 90 percent, response times degrade, and one process dominates. It may be a runaway loop, a garbage collection storm, or genuine traffic growth.",
+      "Checks": "Identify the top process and thread, check whether CPU correlates with traffic, recent deployments, or a specific request type. Capture a thread dump before restarting anything.",
+      "Fix": "If a single stuck thread or runaway job is proven, restart that component in a controlled way. Scale out or shed non-critical load if traffic is genuine. Preserve dumps and graphs for root-cause analysis.",
+      "Escalate": "Escalate if CPU saturation affects the whole cluster, or restarts do not restore headroom."
+    }
+  },
+  {
+    "id": "RB-012",
+    "title": "Scheduled job did not trigger",
+    "sections": {
+      "Symptoms": "A job that should run at a fixed time never starts and shows no run record. The scheduler may be down, the calendar may exclude the day, or a predecessor condition was never met.",
+      "Checks": "Check scheduler service health, the job calendar and holiday exclusions, dependency conditions, and whether the job was disabled during maintenance and never re-enabled.",
+      "Fix": "Re-enable the job if it was left disabled, run it manually once with approval if the business window allows, and add a missed-run alert so silent non-starts are detected within minutes.",
+      "Escalate": "Escalate if the scheduler itself is failing for multiple jobs or the missed run affects regulatory reporting."
+    }
+  }
+]

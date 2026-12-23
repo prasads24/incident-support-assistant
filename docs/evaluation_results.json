@@ -1,0 +1,96 @@
+{
+  "heldout_in_scope": 32,
+  "heldout_out_of_scope": 8,
+  "top1_accuracy": 0.844,
+  "recall_at_3": 0.906,
+  "mrr": 0.88,
+  "answered_in_scope_rate": 1.0,
+  "abstention_accuracy_out_of_scope": 0.5,
+  "failures": [
+    {
+      "question": "A job has been running for six hours, normally takes twenty minutes, and logs stopped",
+      "expected": "RB-003",
+      "retrieved_top3": [
+        "RB-007",
+        "RB-009",
+        "RB-003"
+      ],
+      "abstained": false,
+      "score": 6.57
+    },
+    {
+      "question": "The job is not running and the business is waiting, what happened?",
+      "expected": "RB-012",
+      "retrieved_top3": [
+        "RB-003",
+        "RB-012",
+        "RB-005"
+      ],
+      "abstained": false,
+      "score": 7.48
+    },
+    {
+      "question": "Everything is slow and timing out since this morning",
+      "expected": "RB-005",
+      "retrieved_top3": [
+        "RB-011",
+        "RB-001",
+        "RB-002"
+      ],
+      "abstained": false,
+      "score": 3.25
+    },
+    {
+      "question": "The application is down after last night's change",
+      "expected": "RB-008",
+      "retrieved_top3": [
+        "RB-009",
+        "RB-012",
+        "RB-004"
+      ],
+      "abstained": false,
+      "score": 3.96
+    },
+    {
+      "question": "Nothing ran overnight and reports are missing",
+      "expected": "RB-012",
+      "retrieved_top3": [
+        "RB-001",
+        "RB-008",
+        "RB-006"
+      ],
+      "abstained": false,
+      "score": 8.97
+    }
+  ],
+  "false_answers_out_of_scope": [
+    {
+      "question": "What is the process for approving annual leave for my team?",
+      "score": 3.02,
+      "citations": [
+        "[RB-005 \u00b7 Database connection pool exhausted \u00b7 Escalate]"
+      ]
+    },
+    {
+      "question": "How do I claim travel expenses after a client visit?",
+      "score": 3.19,
+      "citations": [
+        "[RB-010 \u00b7 Clock skew and NTP drift \u00b7 Fix]"
+      ]
+    },
+    {
+      "question": "What laptop should I order for a new joiner?",
+      "score": 3.72,
+      "citations": [
+        "[RB-008 \u00b7 Failed deployment rollback \u00b7 Symptoms]"
+      ]
+    },
+    {
+      "question": "Who approves a new vendor contract?",
+      "score": 3.72,
+      "citations": [
+        "[RB-008 \u00b7 Failed deployment rollback \u00b7 Symptoms]"
+      ]
+    }
+  ]
+}

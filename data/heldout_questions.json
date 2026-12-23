@@ -1,0 +1,162 @@
+[
+  {
+    "question": "The overnight job died halfway and morning reports are old. What do I check first?",
+    "expected": "RB-001"
+  },
+  {
+    "question": "Batch ended with an error code and the input file looks short compared with the manifest",
+    "expected": "RB-001"
+  },
+  {
+    "question": "Writes are failing with no space left and the filesystem is at 97 percent",
+    "expected": "RB-002"
+  },
+  {
+    "question": "Server disk filled up, what can I safely clear and what must I not delete?",
+    "expected": "RB-002"
+  },
+  {
+    "question": "A job has been running for six hours, normally takes twenty minutes, and logs stopped",
+    "expected": "RB-003"
+  },
+  {
+    "question": "Scheduler says running but the process seems dead and downstream is waiting",
+    "expected": "RB-003"
+  },
+  {
+    "question": "After restart the app exits straight away and health checks fail",
+    "expected": "RB-004"
+  },
+  {
+    "question": "Service cannot bind because something already uses its port after deployment",
+    "expected": "RB-004"
+  },
+  {
+    "question": "Users get timeouts waiting for a database connection and sessions are idle in transaction",
+    "expected": "RB-005"
+  },
+  {
+    "question": "Too many clients error and the pool has threads queued up",
+    "expected": "RB-005"
+  },
+  {
+    "question": "API calls fail the SSL handshake and clients say the cert has expired",
+    "expected": "RB-006"
+  },
+  {
+    "question": "How early should we alert before a TLS certificate expires?",
+    "expected": "RB-006"
+  },
+  {
+    "question": "Queue depth keeps climbing and consumers are falling behind producers",
+    "expected": "RB-007"
+  },
+  {
+    "question": "One bad message keeps being redelivered and blocking processing",
+    "expected": "RB-007"
+  },
+  {
+    "question": "Error rate spiked right after the release and smoke tests failed, should we roll back?",
+    "expected": "RB-008"
+  },
+  {
+    "question": "New version cannot read existing data after deployment",
+    "expected": "RB-008"
+  },
+  {
+    "question": "One log file grows forever and rotation has not happened for weeks",
+    "expected": "RB-009"
+  },
+  {
+    "question": "Disk is filling because old logs never rotate, app itself is healthy",
+    "expected": "RB-009"
+  },
+  {
+    "question": "Tokens rejected as not yet valid and server timestamps disagree",
+    "expected": "RB-010"
+  },
+  {
+    "question": "Jobs fire at odd times and logs from two hosts do not line up in time",
+    "expected": "RB-010"
+  },
+  {
+    "question": "CPU pinned above ninety percent and one process dominates the host",
+    "expected": "RB-011"
+  },
+  {
+    "question": "Response times degraded with a possible garbage collection storm, what evidence to capture?",
+    "expected": "RB-011"
+  },
+  {
+    "question": "The 6am job never started and there is no run record at all",
+    "expected": "RB-012"
+  },
+  {
+    "question": "Job was disabled for maintenance and nobody turned it back on",
+    "expected": "RB-012"
+  },
+  {
+    "question": "The job is not running and the business is waiting, what happened?",
+    "expected": "RB-012"
+  },
+  {
+    "question": "Everything is slow and timing out since this morning",
+    "expected": "RB-005"
+  },
+  {
+    "question": "The application is down after last night's change",
+    "expected": "RB-008"
+  },
+  {
+    "question": "We are running out of space again even though we cleared it yesterday",
+    "expected": "RB-009"
+  },
+  {
+    "question": "Login failures started suddenly for API clients",
+    "expected": "RB-006"
+  },
+  {
+    "question": "Processing is delayed by hours and customers are complaining",
+    "expected": "RB-007"
+  },
+  {
+    "question": "The server is struggling and users say pages load slowly",
+    "expected": "RB-011"
+  },
+  {
+    "question": "Nothing ran overnight and reports are missing",
+    "expected": "RB-012"
+  },
+  {
+    "question": "How do I reset a user's forgotten password in the HR portal?",
+    "expected": null
+  },
+  {
+    "question": "What is the process for approving annual leave for my team?",
+    "expected": null
+  },
+  {
+    "question": "How do I book a meeting room for Friday?",
+    "expected": null
+  },
+  {
+    "question": "Why is the office Wi-Fi slow on the third floor?",
+    "expected": null
+  },
+  {
+    "question": "How do I claim travel expenses after a client visit?",
+    "expected": null
+  },
+  {
+    "question": "What laptop should I order for a new joiner?",
+    "expected": null
+  },
+  {
+    "question": "How do I update my bank details for salary payment?",
+    "expected": null
+  },
+  {
+    "question": "Who approves a new vendor contract?",
+    "expected": null
+  }
+]
